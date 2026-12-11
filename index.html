@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 14: Phản Xạ Âm - KHTN 7 | THCS Tân An Hội</title>
+<style>
+:root {
+  --pink: #ff8fab; --pink-dark: #e91e63; --pink-light: #ffc2d1; --pink-pale: #fff0f5;
+  --mint: #7ecab5; --mint-dark: #26a69a; --mint-light: #b8e6d9; --mint-pale: #e8f8f2;
+  --yellow: #ffd166; --yellow-dark: #f9a825; --yellow-light: #ffe4a3; --yellow-pale: #fff9e6;
+  --lavender: #b8b3e9; --lavender-dark: #7e57c2; --lavender-light: #ddd9f3; --lavender-pale: #f3f0fc;
+  --sky: #87ceeb; --sky-dark: #0288d1; --sky-light: #c2e6f5; --sky-pale: #e8f4fa;
+  --coral: #ff7b6b; --cream: #fffbf5;
+  --text: #3d2c3d; --text-light: #7a6878; --white: #ffffff;
+  --border: #f0dde5; --shadow: 0 6px 24px rgba(255,143,171,.15);
+  --shadow-lg: 0 12px 40px rgba(255,143,171,.25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Roboto', sans-serif; background: linear-gradient(180deg, #fff9fb 0%, #f0f9f6 50%, #f5f2fb 100%); color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, var(--pink-light) 0%, var(--mint-light) 50%, var(--yellow-light) 100%); padding: 45px 20px 35px; text-align: center; position: relative; overflow: hidden; min-height: 320px; }
+header::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,.6) 0%, transparent 30%), radial-gradient(circle at 90% 80%, rgba(255,255,255,.5) 0%, transparent 30%); }
+.float-deco { position: absolute; font-size: 42px; opacity: .55; animation: floatAround 6s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,.1)); z-index: 2; }
+.float-deco.d1 { top: 15%; left: 6%; }
+.float-deco.d2 { top: 60%; right: 8%; animation-delay: 1.5s; font-size: 38px; }
+.float-deco.d3 { top: 20%; right: 15%; animation-delay: 3s; font-size: 36px; }
+.float-deco.d4 { bottom: 15%; left: 12%; animation-delay: 2s; font-size: 40px; }
+.float-deco.d5 { top: 50%; left: 4%; animation-delay: .8s; font-size: 32px; }
+@keyframes floatAround { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+.title-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; pointer-events: none; z-index: 1; }
+.title-rings .ring { position: absolute; top: 50%; left: 50%; border: 2px solid rgba(233,30,99,.15); border-radius: 50%; transform: translate(-50%, -50%); animation: ringPulse 3s ease-out infinite; }
+.title-rings .ring:nth-child(1) { animation-delay: 0s; }
+.title-rings .ring:nth-child(2) { animation-delay: 1s; }
+.title-rings .ring:nth-child(3) { animation-delay: 2s; }
+@keyframes ringPulse { 0% { width: 100px; height: 100px; opacity: .8; } 100% { width: 400px; height: 400px; opacity: 0; } }
+.header-inner { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; }
+.mascot-main { font-size: 72px; display: inline-block; animation: mascotBounce 2s ease-in-out infinite; filter: drop-shadow(0 8px 20px rgba(0,0,0,.15)); margin-bottom: 8px; }
+@keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+.school-line { font-size: 12px; letter-spacing: 3px; color: var(--pink-dark); font-weight: 800; text-transform: uppercase; margin-bottom: 10px; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+header h1 { font-size: clamp(24px, 5vw, 40px); color: #5a2d4a; margin-bottom: 10px; font-weight: 900; text-shadow: 2px 2px 0 rgba(255,255,255,.6); letter-spacing: .5px; }
+.header-sub { font-size: clamp(13px, 2vw, 17px); color: #6d4f66; font-weight: 600; margin-bottom: 16px; }
+.lesson-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.75); backdrop-filter: blur(10px); padding: 8px 22px; border-radius: 30px; font-size: 13px; font-weight: 700; color: #5a2d4a; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 4px 15px rgba(233,30,99,.15); margin-bottom: 10px; }
+.teacher-tag { display: inline-block; font-size: 12px; color: #8a6b7c; font-weight: 600; margin-top: 4px; }
+.teacher-tag strong { color: var(--pink-dark); }
+
+/* TIMELINE */
+.timeline-bar { background: var(--white); padding: 16px 20px; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--pink-pale); }
+.timeline-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.tl-step { padding: 7px 14px; border-radius: 20px; font-size: 11.5px; font-weight: 700; background: var(--pink-pale); color: var(--text-light); cursor: pointer; transition: all .25s; border: 2px solid transparent; display: flex; align-items: center; gap: 5px; }
+.tl-step:hover { background: var(--pink-light); color: var(--pink-dark); }
+.tl-step.active { background: linear-gradient(135deg, var(--pink), var(--pink-light)); color: #fff; border-color: var(--pink-dark); box-shadow: 0 4px 12px rgba(233,30,99,.3); }
+.tl-step.preview { background: var(--lavender-pale); color: var(--lavender-dark); }
+.tl-step.preview.active { background: linear-gradient(135deg, var(--lavender), var(--lavender-dark)); color: #fff; }
+
+/* MAIN */
+.main-content { max-width: 1100px; margin: 0 auto; padding: 28px 18px 50px; }
+.section { display: none; animation: fadeInUp .5s ease; }
+.section.active { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.section-head { text-align: center; margin-bottom: 25px; }
+.section-head .time-tag { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--yellow-light), var(--yellow)); color: #6d4c00; padding: 5px 16px; border-radius: 20px; font-size: 11.5px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.section-head .time-tag.preview-tag { background: linear-gradient(135deg, var(--lavender-light), var(--lavender)); color: #3a2870; }
+.section-head h2 { font-size: 26px; color: #5a2d4a; margin-bottom: 6px; font-weight: 900; }
+.section-head p { color: var(--text-light); font-size: 14px; }
+
+/* CARDS */
+.card { background: var(--white); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); border-left: 5px solid var(--pink); }
+.card.mint { border-left-color: var(--mint); }
+.card.yellow { border-left-color: var(--yellow); }
+.card.lavender { border-left-color: var(--lavender); }
+.card.sky { border-left-color: var(--sky); }
+.card h3 { font-size: 18px; color: #5a2d4a; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.card p { font-size: 14.5px; margin-bottom: 10px; color: var(--text); }
+.card ul { padding-left: 24px; margin-top: 8px; }
+.card li { font-size: 14px; margin-bottom: 7px; }
+
+.highlight { background: linear-gradient(135deg, var(--pink-pale), var(--pink-light)); border-radius: 14px; padding: 18px 22px; margin: 15px 0; border-left: 5px solid var(--pink); font-size: 15px; }
+.highlight strong { color: var(--pink-dark); font-size: 16px; }
+.highlight.yellow { background: linear-gradient(135deg, var(--yellow-pale), var(--yellow-light)); border-color: var(--yellow-dark); }
+.highlight.yellow strong { color: #8a6d00; }
+.highlight.mint { background: linear-gradient(135deg, var(--mint-pale), var(--mint-light)); border-color: var(--mint-dark); }
+.highlight.mint strong { color: var(--mint-dark); }
+.highlight.lavender { background: linear-gradient(135deg, var(--lavender-pale), var(--lavender-light)); border-color: var(--lavender-dark); }
+.highlight.lavender strong { color: var(--lavender-dark); }
+
+.formula-card { background: linear-gradient(135deg, var(--yellow-pale), var(--yellow-light)); border: 2px dashed var(--yellow-dark); border-radius: 16px; padding: 20px; text-align: center; margin: 18px 0; }
+.formula-card .f-main { font-size: 26px; font-weight: 900; color: #6d4c00; font-family: 'Courier New', monospace; line-height: 1.4; }
+.formula-card .f-desc { font-size: 13px; color: #8a6d00; margin-top: 8px; font-weight: 600; }
+
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0; }
+.concept-card { background: var(--white); border-radius: 16px; padding: 20px; text-align: center; box-shadow: var(--shadow); border: 2px solid var(--pink-pale); transition: all .3s; }
+.concept-card:hover { transform: translateY(-5px); border-color: var(--pink-light); box-shadow: var(--shadow-lg); }
+.concept-card .icon { font-size: 48px; margin-bottom: 10px; display: block; }
+.concept-card h4 { font-size: 15px; color: var(--pink-dark); margin-bottom: 8px; font-weight: 800; }
+.concept-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+.canvas-box { background: linear-gradient(180deg, #e0f5ff 0%, #d0ecff 100%); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-lg); border: 3px solid var(--white); position: relative; overflow: hidden; }
+.canvas-box canvas { width: 100%; height: auto; display: block; border-radius: 14px; background: #eaf6ff; }
+.canvas-title { text-align: center; font-size: 15px; font-weight: 800; color: #2a5c7c; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 15px; }
+.btn { padding: 11px 22px; border: none; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all .25s; display: inline-flex; align-items: center; gap: 6px; letter-spacing: .3px; }
+.btn:hover { transform: translateY(-2px); }
+.btn-pink { background: linear-gradient(135deg, var(--pink), var(--pink-light)); color: #fff; box-shadow: 0 6px 20px rgba(233,30,99,.35); }
+.btn-pink:hover { box-shadow: 0 10px 25px rgba(233,30,99,.45); }
+.btn-mint { background: linear-gradient(135deg, var(--mint), var(--mint-light)); color: #fff; box-shadow: 0 6px 20px rgba(38,166,154,.35); }
+.btn-yellow { background: linear-gradient(135deg, var(--yellow), var(--yellow-light)); color: #6d4c00; box-shadow: 0 6px 20px rgba(249,168,37,.35); }
+.btn-lavender { background: linear-gradient(135deg, var(--lavender), var(--lavender-dark)); color: #fff; box-shadow: 0 6px 20px rgba(126,87,194,.35); }
+.btn-outline { background: var(--white); color: var(--pink-dark); border: 2px solid var(--pink-light); }
+
+.slider-wrap { margin-top: 15px; background: var(--white); padding: 14px 18px; border-radius: 14px; box-shadow: var(--shadow); }
+.slider-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.slider-label span:last-child { background: var(--pink-pale); color: var(--pink-dark); padding: 3px 12px; border-radius: 10px; font-family: 'Courier New', monospace; font-weight: 800; min-width: 80px; text-align: center; }
+input[type=range] { width: 100%; height: 8px; background: var(--pink-pale); border-radius: 4px; outline: none; -webkit-appearance: none; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; background: linear-gradient(135deg, var(--pink), var(--pink-light)); cursor: pointer; border: 3px solid var(--white); border-radius: 50%; box-shadow: 0 4px 12px rgba(233,30,99,.4); transition: transform .2s; }
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+.status-box { margin-top: 15px; padding: 14px 18px; border-radius: 12px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; line-height: 1.5; }
+.status-box.success { background: var(--mint-pale); color: var(--mint-dark); border-left: 4px solid var(--mint); }
+.status-box.warning { background: var(--yellow-pale); color: #8a6d00; border-left: 4px solid var(--yellow-dark); }
+.status-box.info { background: var(--sky-pale); color: var(--sky-dark); border-left: 4px solid var(--sky-dark); }
+.status-box .st-icon { font-size: 22px; }
+
+/* ========== APPLICATIONS - NEW VISUAL LAYOUT ========== */
+.app-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+@media(max-width: 800px) { .app-hero-grid { grid-template-columns: 1fr; } }
+
+.app-showcase {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-lg);
+  border: 3px solid var(--white);
+  position: relative;
+  overflow: hidden;
+  transition: all .3s;
+}
+.app-showcase:hover { transform: translateY(-4px); box-shadow: 0 15px 45px rgba(255,143,171,.3); }
+.app-showcase.bat { border-top: 5px solid var(--purple, #7e57c2); }
+.app-showcase.sonar { border-top: 5px solid var(--sky-dark); }
+.app-showcase .app-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #5a2d4a;
+}
+.app-showcase .app-head .emoji { font-size: 28px; }
+.app-showcase .app-head .title-text { flex: 1; }
+.app-showcase .app-head .play-tag {
+  padding: 3px 10px;
+  background: var(--mint-pale);
+  color: var(--mint-dark);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.app-showcase canvas {
+  width: 100%;
+  border-radius: 12px;
+  background: #f0f8ff;
+  display: block;
+}
+.app-showcase .app-desc {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-light);
+  line-height: 1.6;
+  padding: 10px 12px;
+  background: #fafbfd;
+  border-radius: 10px;
+  border-left: 3px solid var(--pink);
+}
+.app-showcase .app-desc strong { color: var(--pink-dark); }
+
+/* App cards grid (4 cards with SVG illustrations) */
+.app-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.app-visual-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all .3s;
+  border-top: 5px solid;
+  cursor: pointer;
+}
+.app-visual-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.app-visual-card:nth-child(1) { border-top-color: var(--pink); }
+.app-visual-card:nth-child(2) { border-top-color: var(--mint); }
+.app-visual-card:nth-child(3) { border-top-color: var(--yellow-dark); }
+.app-visual-card:nth-child(4) { border-top-color: var(--lavender-dark); }
+.app-visual-card .visual-area {
+  height: 160px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff5f8, #f0f8ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-visual-card .visual-area svg { width: 100%; height: 100%; }
+.app-visual-card .info-area { padding: 16px 18px; }
+.app-visual-card .info-area h4 {
+  font-size: 15px;
+  color: #5a2d4a;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+.app-visual-card .info-area p {
+  font-size: 12.5px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+.app-visual-card .info-area .tag-line {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  background: var(--yellow-pale);
+  color: #8a6d00;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+/* Application detail modal */
+.app-detail {
+  display: none;
+  background: linear-gradient(135deg, var(--sky-pale), var(--sky-light));
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 16px;
+  border-left: 5px solid var(--sky-dark);
+  animation: fadeInUp .4s;
+}
+.app-detail.show { display: block; }
+.app-detail h4 {
+  color: var(--sky-dark);
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-detail p { font-size: 13.5px; color: var(--text); margin-bottom: 8px; line-height: 1.7; }
+
+/* ========== QUIZ NEW ========== */
+.quiz-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.quiz-tab {
+  padding: 9px 20px;
+  background: var(--white);
+  border: 2px solid var(--pink-light);
+  border-radius: 20px;
+  color: var(--pink-dark);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s;
+}
+.quiz-tab:hover { background: var(--pink-pale); }
+.quiz-tab.active {
+  background: linear-gradient(135deg, var(--pink), var(--pink-light));
+  color: #fff;
+  border-color: var(--pink-dark);
+  box-shadow: 0 4px 12px rgba(233,30,99,.3);
+}
+
+.quiz-progress { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.qp-item { background: var(--white); padding: 10px 20px; border-radius: 12px; box-shadow: var(--shadow); text-align: center; min-width: 110px; border-top: 3px solid var(--pink); }
+.qp-item.green { border-top-color: var(--mint); }
+.qp-item.red { border-top-color: var(--coral); }
+.qp-item.gold { border-top-color: var(--yellow); }
+.qp-item .num { font-size: 22px; font-weight: 900; color: var(--pink-dark); font-family: 'Courier New', monospace; line-height: 1.1; }
+.qp-item.green .num { color: var(--mint-dark); }
+.qp-item.red .num { color: var(--coral); }
+.qp-item.gold .num { color: #8a6d00; }
+.qp-item .lbl { font-size: 10.5px; color: var(--text-light); text-transform: uppercase; letter-spacing: .8px; font-weight: 700; }
+
+.quiz-list { max-width: 900px; margin: 0 auto; }
+.quiz-q { background: var(--white); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); border-left: 5px solid var(--pink-light); transition: all .2s; }
+.quiz-q.correct { border-left-color: var(--mint); }
+.quiz-q.wrong { border-left-color: var(--coral); }
+.quiz-q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.quiz-q-num { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 8px; background: linear-gradient(135deg, var(--pink), var(--pink-light)); color: #fff; border-radius: 10px; font-weight: 900; font-size: 14px; }
+.quiz-q.calc .quiz-q-num { background: linear-gradient(135deg, var(--yellow-dark), var(--yellow)); color: #4a3500; }
+.quiz-q.real .quiz-q-num { background: linear-gradient(135deg, var(--mint-dark), var(--mint)); }
+.quiz-q-tag {
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.quiz-q-tag.ly-thuyet { background: #ffe0e8; color: var(--pink-dark); }
+.quiz-q-tag.thuc-te { background: var(--mint-pale); color: var(--mint-dark); }
+.quiz-q-tag.tinh-toan { background: var(--yellow-pale); color: #8a6d00; }
+.quiz-q-text { font-size: 14.5px; font-weight: 700; margin-bottom: 12px; line-height: 1.7; }
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt { padding: 11px 15px; background: var(--pink-pale); border: 2px solid #f5e0e8; border-radius: 10px; cursor: pointer; transition: all .2s; font-size: 13.5px; display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; }
+.quiz-opt:hover { background: var(--pink-light); border-color: var(--pink); transform: translateX(4px); }
+.quiz-opt.correct { background: var(--mint-pale); border-color: var(--mint); color: var(--mint-dark); font-weight: 700; }
+.quiz-opt.wrong { background: #ffe5e0; border-color: var(--coral); color: #b8332a; }
+.quiz-opt.disabled { pointer-events: none; opacity: .9; }
+.quiz-letter { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: var(--white); color: var(--pink-dark); border-radius: 6px; font-weight: 900; font-size: 12px; flex-shrink: 0; }
+.quiz-opt.correct .quiz-letter { background: var(--mint); color: #fff; }
+.quiz-opt.wrong .quiz-letter { background: var(--coral); color: #fff; }
+.quiz-explain { margin-top: 10px; padding: 12px 15px; background: var(--yellow-pale); border-left: 3px solid var(--yellow-dark); border-radius: 8px; font-size: 12.5px; line-height: 1.7; display: none; }
+.quiz-explain.show { display: block; animation: fadeInUp .3s; }
+.quiz-explain .step {
+  padding: 4px 0;
+  font-family: 'Courier New', monospace;
+  background: rgba(255,255,255,.6);
+  margin: 3px 0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* ========== MATERIALS PREVIEW ========== */
+.preview-banner {
+  background: linear-gradient(135deg, var(--lavender-light), var(--lavender));
+  border-radius: 16px;
+  padding: 16px 22px;
+  margin-bottom: 22px;
+  color: #3a2870;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(126,87,194,.2);
+}
+.preview-banner .icon { font-size: 28px; }
+
+.material-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
+.material-card { background: var(--white); border-radius: 16px; padding: 18px; text-align: center; box-shadow: var(--shadow); cursor: pointer; transition: all .25s; border: 2px solid transparent; }
+.material-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.material-card.selected { border-color: var(--lavender-dark); box-shadow: 0 0 0 4px rgba(126,87,194,.2); }
+.material-card .mat-icon { font-size: 44px; display: block; margin-bottom: 8px; }
+.material-card h4 { font-size: 14px; color: #5a2d4a; margin-bottom: 6px; }
+.material-card .reflect-bar { height: 8px; background: #f0e8ec; border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.material-card .reflect-fill { height: 100%; border-radius: 4px; transition: width .5s; }
+.material-card .reflect-text { font-size: 11.5px; font-weight: 800; margin-top: 4px; }
+
+footer { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, var(--pink-light), var(--lavender-light)); color: #5a2d4a; font-size: 13px; margin-top: 40px; }
+footer .heart { color: var(--pink-dark); }
+footer .f-teacher { font-weight: 800; font-size: 14px; color: var(--pink-dark); margin-top: 6px; }
+
+@media (max-width: 600px) {
+  header { padding: 35px 12px 25px; min-height: 280px; }
+  .mascot-main { font-size: 55px; }
+  .float-deco { font-size: 30px; }
+  .main-content { padding: 18px 12px 40px; }
+  .card { padding: 18px; }
+  .quiz-q { padding: 16px; }
+  .quiz-opt { padding: 10px 12px; font-size: 13px; }
+  .section-head h2 { font-size: 20px; }
+  .btn { padding: 9px 16px; font-size: 12px; }
+  .tl-step { padding: 6px 10px; font-size: 10.5px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+  <div class="float-deco d1">🦇</div>
+  <div class="float-deco d2">🔊</div>
+  <div class="float-deco d3">🏔️</div>
+  <div class="float-deco d4">🎵</div>
+  <div class="float-deco d5">💬</div>
+  <div class="header-inner">
+    <div class="mascot-main">🦇</div>
+    <div class="school-line">TRƯỜNG THCS TÂN AN HỘI</div>
+    <h1>🔔 BÀI 14: PHẢN XẠ ÂM</h1>
+    <div class="header-sub">Chương IV: Âm thanh — Khoa học Tự nhiên 7</div>
+    <div class="lesson-badge">🎯 Thời lượng: 45 phút · Học phần I: Phản xạ âm</div>
+    <div class="teacher-tag">GV thực hiện: <strong>Trần Phương Đông</strong></div>
+  </div>
+</header>
+
+<div class="timeline-bar">
+  <div class="timeline-inner">
+    <button class="tl-step active" data-target="sec-review" onclick="goTo('sec-review', this)">
+      <span>📖</span> Ôn bài cũ <span style="opacity:.7;">5'</span>
+    </button>
+    <button class="tl-step" data-target="sec-theory" onclick="goTo('sec-theory', this)">
+      <span>📚</span> Lý thuyết <span style="opacity:.7;">8'</span>
+    </button>
+    <button class="tl-step" data-target="sec-sim" onclick="goTo('sec-sim', this)">
+      <span>🎮</span> Mô phỏng <span style="opacity:.7;">10'</span>
+    </button>
+    <button class="tl-step" data-target="sec-app" onclick="goTo('sec-app', this)">
+      <span>🌟</span> Ứng dụng <span style="opacity:.7;">10'</span>
+    </button>
+    <button class="tl-step" data-target="sec-quiz" onclick="goTo('sec-quiz', this)">
+      <span>📝</span> Luyện tập <span style="opacity:.7;">10'</span>
+    </button>
+    <button class="tl-step preview" data-target="sec-material" onclick="goTo('sec-material', this)">
+      <span>🔮</span> Tìm hiểu trước <span style="opacity:.7;">2'</span>
+    </button>
+  </div>
+</div>
+
+<main class="main-content">
+
+<!-- ============ SECTION 1: ÔN BÀI CŨ ============ -->
+<section class="section active" id="sec-review">
+  <div class="section-head">
+    <div class="time-tag">⏱ 5 phút</div>
+    <h2>📖 Ôn bài cũ (Bài 13)</h2>
+    <p>Kiểm tra kiến thức về độ to và độ cao của âm trước khi vào bài mới</p>
+  </div>
+
+  <div class="card lavender">
+    <h3>🎯 Nhắc lại kiến thức trọng tâm</h3>
+    <div class="concept-grid" style="margin-top:15px;">
+      <div class="concept-card">
+        <span class="icon">📢</span>
+        <h4>Độ to của âm</h4>
+        <p>Phụ thuộc vào <b>biên độ dao động</b>. Biên độ càng lớn → âm càng to.</p>
+      </div>
+      <div class="concept-card">
+        <span class="icon">🎼</span>
+        <h4>Độ cao của âm</h4>
+        <p>Phụ thuộc vào <b>tần số dao động</b>. Tần số càng lớn → âm càng bổng (cao).</p>
+      </div>
+      <div class="concept-card">
+        <span class="icon">📏</span>
+        <h4>Đơn vị tần số</h4>
+        <p><b>Hertz (Hz)</b> — số dao động trong 1 giây. Tai người nghe được 20 Hz – 20 000 Hz.</p>
+      </div>
+      <div class="concept-card">
+        <span class="icon">🔊</span>
+        <h4>Độ to (dB)</h4>
+        <p>Đo bằng <b>decibel (dB)</b>. Ngưỡng nghe ~0dB, ngưỡng đau ~120dB.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>❓ Câu hỏi ôn tập nhanh</h3>
+    <div id="review-quiz" style="margin-top:15px;"></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: LÝ THUYẾT ============ -->
+<section class="section" id="sec-theory">
+  <div class="section-head">
+    <div class="time-tag">⏱ 8 phút</div>
+    <h2>📚 Lý thuyết: Phản xạ âm - Tiếng vang</h2>
+    <p>Hiểu rõ hai khái niệm quan trọng của bài học</p>
+  </div>
+
+  <div class="card">
+    <h3>🔔 1. Âm phản xạ là gì?</h3>
+    <p>Khi âm thanh gặp một vật chắn (vách núi, tường, mặt nước...), âm sẽ bị dội lại. Âm dội lại đó gọi là <b>âm phản xạ</b>.</p>
+    <div class="highlight">
+      <strong>💡 Định nghĩa:</strong> Âm dội lại khi gặp một vật chắn gọi là <b>âm phản xạ</b>.
+    </div>
+    <div class="concept-grid" style="margin-top:15px;">
+      <div class="concept-card"><span class="icon">🏔️</span><h4>Ví dụ 1</h4><p>Đứng trước vách núi hét to → nghe được tiếng dội lại.</p></div>
+      <div class="concept-card"><span class="icon">🏛️</span><h4>Ví dụ 2</h4><p>Nói trong phòng rộng có tường cứng → giọng nói vang.</p></div>
+      <div class="concept-card"><span class="icon">🕳️</span><h4>Ví dụ 3</h4><p>Xuống giếng sâu nói chuyện → nghe tiếng vọng.</p></div>
+    </div>
+  </div>
+
+  <div class="card mint">
+    <h3>🎤 2. Tiếng vang là gì?</h3>
+    <p>Tiếng vang là <b>âm phản xạ</b> mà tai ta <b>nghe được cách biệt</b> với âm trực tiếp (âm phát ra ban đầu).</p>
+    <div class="highlight mint">
+      <strong>💡 Định nghĩa:</strong> Tiếng vang là âm phản xạ nghe được cách âm trực tiếp ít nhất <b>1/15 giây</b>.
+    </div>
+    <div class="formula-card" style="margin-top:15px;">
+      <div class="f-main">t<sub>phản xạ</sub> ≥ 1/15 giây ≈ 0,067 giây</div>
+      <div class="f-desc">Điều kiện để tai người phân biệt được âm phản xạ với âm trực tiếp</div>
+    </div>
+  </div>
+
+  <div class="card yellow">
+    <h3>📏 3. Khoảng cách tối thiểu để nghe tiếng vang</h3>
+    <p>Để nghe được tiếng vang, âm phải đi từ nguồn → vật chắn → quay lại tai người. Vậy quãng đường âm đi là <b>2 × d</b> (d là khoảng cách từ người đến vật chắn).</p>
+    <div class="formula-card">
+      <div class="f-main">v = 2d / t</div>
+      <div class="f-desc">
+        v = 340 m/s (vận tốc âm trong không khí) · t ≥ 1/15 s<br>
+        → <b>d ≥ 340 × (1/15) / 2 ≈ 11,3 mét</b>
+      </div>
+    </div>
+    <div class="highlight yellow">
+      <strong>🎯 Kết luận:</strong> Muốn nghe rõ tiếng vang, người nói phải đứng cách vật chắn ít nhất khoảng <b>11,3 mét</b> (với vận tốc âm thanh trong không khí là 340 m/s).
+    </div>
+  </div>
+
+  <div class="card sky">
+    <h3>🔍 4. Phân biệt âm phản xạ và tiếng vang</h3>
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:var(--sky-light);"><span class="icon">🔊</span><h4>Âm phản xạ</h4><p>Là âm dội lại khi gặp vật chắn. <b>Luôn có</b> khi âm gặp vật cản.</p></div>
+      <div class="concept-card" style="border-color:var(--sky-light);"><span class="icon">🎤</span><h4>Tiếng vang</h4><p>Là âm phản xạ <b>nghe được tách biệt</b>. Cần khoảng cách ≥ 11,3m.</p></div>
+    </div>
+    <div class="highlight" style="margin-top:15px; background:var(--sky-pale); border-color:var(--sky-dark);">
+      <strong style="color:var(--sky-dark);">💡 Ghi nhớ:</strong> Mọi tiếng vang đều là âm phản xạ, nhưng không phải âm phản xạ nào cũng là tiếng vang (nếu quá gần, âm phản xạ hòa lẫn với âm trực tiếp).
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: MÔ PHỎNG ============ -->
+<section class="section" id="sec-sim">
+  <div class="section-head">
+    <div class="time-tag">⏱ 10 phút</div>
+    <h2>🎮 Mô phỏng: Tiếng vang ở vách núi</h2>
+    <p>Nhấn "HÉT" và quan sát sóng âm lan truyền — điều chỉnh khoảng cách để nghe tiếng vang!</p>
+  </div>
+
+  <div class="canvas-box">
+    <div class="canvas-title">🏔️ Mô phỏng: Hét trước vách núi</div>
+    <canvas id="echoCanvas" width="800" height="420"></canvas>
+    <div class="controls">
+      <button class="btn btn-pink" onclick="echoSim.shout()">📢 HÉT "A!"</button>
+      <button class="btn btn-outline" onclick="echoSim.reset()">🔄 Đặt lại</button>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-label">
+        <span>📏 Khoảng cách đến vách núi</span>
+        <span id="distVal">20 m</span>
+      </div>
+      <input type="range" id="distSlider" min="3" max="50" value="20" step="1">
+    </div>
+    <div class="status-box info" id="echoStatus">
+      <span class="st-icon">💡</span>
+      <span>Nhấn "HÉT" để bắt đầu mô phỏng. Điều chỉnh khoảng cách để thử!</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>📊 Kết quả quan sát</h3>
+    <div class="concept-grid" style="margin-top:12px;">
+      <div class="concept-card" style="border-color:var(--sky-light);">
+        <span class="icon">⏱️</span>
+        <h4>Thời gian âm đi</h4>
+        <p style="font-size:20px;color:var(--sky-dark);font-weight:900;" id="timeDisplay">0.118 s</p>
+        <p style="font-size:11px;">t = 2d / v</p>
+      </div>
+      <div class="concept-card" style="border-color:var(--yellow-light);">
+        <span class="icon">📏</span>
+        <h4>Quãng đường âm</h4>
+        <p style="font-size:20px;color:#8a6d00;font-weight:900;" id="pathDisplay">40 m</p>
+        <p style="font-size:11px;">s = 2 × d</p>
+      </div>
+      <div class="concept-card" style="border-color:var(--mint-light);">
+        <span class="icon">🎤</span>
+        <h4>Kết luận</h4>
+        <p style="font-size:15px;color:var(--mint-dark);font-weight:800;" id="verdictDisplay">Nghe rõ tiếng vang ✓</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mint">
+    <h3>🎯 Thử thách</h3>
+    <ul>
+      <li>🔍 Với khoảng cách <b>dưới 11,3 mét</b>: âm phản xạ hòa lẫn với âm trực tiếp → <b>không nghe tiếng vang</b>.</li>
+      <li>🔍 Với khoảng cách <b>từ 11,3 mét trở lên</b>: âm phản xạ tách biệt → <b>nghe rõ tiếng vang</b>.</li>
+      <li>🔍 Hãy thử kéo slider về <b>5m</b>, <b>11m</b>, <b>20m</b>, <b>40m</b> để so sánh!</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: ỨNG DỤNG (NÂNG CẤP) ============ -->
+<section class="section" id="sec-app">
+  <div class="section-head">
+    <div class="time-tag">⏱ 10 phút</div>
+    <h2>🌟 Ứng dụng của phản xạ âm</h2>
+    <p>Khám phá 6 ứng dụng thú vị qua hình ảnh và mô phỏng trực quan</p>
+  </div>
+
+  <!-- 2 mô phỏng động lớn -->
+  <div class="app-hero-grid">
+    <!-- Dơi định vị -->
+    <div class="app-showcase bat">
+      <div class="app-head">
+        <span class="emoji">🦇</span>
+        <span class="title-text">Dơi định vị bằng sóng siêu âm</span>
+        <span class="play-tag">▶ MÔ PHỎNG</span>
+      </div>
+      <canvas id="batCanvas" width="500" height="260"></canvas>
+      <div class="app-desc">
+        <strong>Cơ chế:</strong> Dơi phát ra sóng siêu âm (>20 000 Hz). Sóng đập vào con mồi và phản xạ trở lại. Dựa vào thời gian phản hồi, dơi xác định chính xác vị trí con mồi — kể cả trong bóng tối hoàn toàn!
+      </div>
+    </div>
+
+    <!-- Sonar tàu ngầm -->
+    <div class="app-showcase sonar">
+      <div class="app-head">
+        <span class="emoji">🚢</span>
+        <span class="title-text">Sonar đo độ sâu đáy biển</span>
+        <span class="play-tag">▶ MÔ PHỎNG</span>
+      </div>
+      <canvas id="sonarCanvas" width="500" height="260"></canvas>
+      <div class="app-desc">
+        <strong>Cơ chế:</strong> Tàu phát xung siêu âm xuống đáy biển. Sóng dội lại từ đáy và được cảm biến thu nhận. Thời gian phản hồi cho biết độ sâu: <strong>d = v × t / 2</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 thẻ ứng dụng với SVG -->
+  <div class="app-visual-grid">
+
+    <!-- Siêu âm y tế -->
+    <div class="app-visual-card" onclick="toggleAppDetail('med')">
+      <div class="visual-area">
+        <svg viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+          <!-- Doctor/machine -->
+          <rect x="20" y="30" width="60" height="100" rx="6" fill="#e0f2f1" stroke="#26a69a" stroke-width="2"/>
+          <rect x="30" y="40" width="40" height="30" rx="3" fill="#26a69a"/>
+          <circle cx="50" cy="55" r="8" fill="#fff"/>
+          <circle cx="50" cy="55" r="4" fill="#333"/>
+          <rect x="30" y="80" width="40" height="15" rx="2" fill="#b2dfdb"/>
+          <rect x="30" y="100" width="40" height="15" rx="2" fill="#b2dfdb"/>
+          <!-- Probe -->
+          <rect x="85" y="70" width="20" height="10" rx="2" fill="#555"/>
+          <rect x="100" y="65" width="15" height="20" rx="3" fill="#ffcc80"/>
+          <!-- Ultrasound waves -->
+          <path d="M 120 75 Q 130 60 140 75 Q 150 90 160 75" stroke="#26a69a" stroke-width="2.5" fill="none"/>
+          <path d="M 120 75 Q 135 50 150 75 Q 165 100 180 75" stroke="#26a69a" stroke-width="2.5" fill="none" opacity="0.7"/>
+          <path d="M 120 75 Q 140 40 160 75 Q 180 110 200 75" stroke="#26a69a" stroke-width="2.5" fill="none" opacity="0.4"/>
+          <!-- Baby image -->
+          <circle cx="220" cy="75" r="25" fill="#fff3e0" stroke="#ff7043" stroke-width="2"/>
+          <circle cx="215" cy="70" r="3" fill="#333"/>
+          <path d="M 210 82 Q 220 88 230 82" stroke="#333" stroke-width="1.5" fill="none"/>
+          <circle cx="220" cy="75" r="18" fill="none" stroke="#ff7043" stroke-width="1" opacity="0.5"/>
+          <!-- Text labels -->
+          <text x="50" y="145" font-size="10" fill="#26a69a" text-anchor="middle" font-weight="700">MÁY SIÊU ÂM</text>
+          <text x="220" y="145" font-size="10" fill="#ff7043" text-anchor="middle" font-weight="700">THAI NHI</text>
+        </svg>
+      </div>
+      <div class="info-area">
+        <h4>🏥 Siêu âm y tế</h4>
+        <p>Máy siêu âm phát sóng âm tần số cao vào cơ thể, nhận sóng phản xạ để tạo hình ảnh thai nhi, tim, gan...</p>
+        <span class="tag-line">💡 An toàn, không nhiễm xạ</span>
+      </div>
+    </div>
+
+    <!-- Máy dò cá -->
+    <div class="app-visual-card" onclick="toggleAppDetail('fish')">
+      <div class="visual-area">
+        <svg viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+          <!-- Boat -->
+          <path d="M 40 30 L 90 30 L 85 45 L 45 45 Z" fill="#e91e63" stroke="#b71c1c" stroke-width="1.5"/>
+          <rect x="58" y="15" width="15" height="15" fill="#fff" stroke="#b71c1c" stroke-width="1.5"/>
+          <!-- Water -->
+          <rect x="0" y="60" width="260" height="100" fill="#b3e5fc" opacity="0.6"/>
+          <path d="M 0 60 Q 20 55 40 60 Q 60 65 80 60 Q 100 55 120 60 Q 140 65 160 60 Q 180 55 200 60 Q 220 65 240 60 Q 260 55 280 60" stroke="#0288d1" stroke-width="2" fill="none"/>
+          <!-- Sound waves from boat going down -->
+          <path d="M 65 50 L 65 80" stroke="#0288d1" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M 65 80 Q 75 85 85 80" stroke="#0288d1" stroke-width="2" fill="none"/>
+          <path d="M 65 90 Q 80 98 95 90" stroke="#0288d1" stroke-width="2" fill="none" opacity="0.7"/>
+          <!-- Fish -->
+          <path d="M 140 105 L 165 100 L 165 110 Z" fill="#f57c00" stroke="#e65100" stroke-width="1.5"/>
+          <circle cx="148" cy="105" r="2" fill="#333"/>
+          <path d="M 140 105 L 130 100 L 130 110 Z" fill="#f57c00" stroke="#e65100" stroke-width="1.5"/>
+          <!-- Fish 2 -->
+          <path d="M 190 125 L 210 120 L 210 130 Z" fill="#f57c00" stroke="#e65100" stroke-width="1.5"/>
+          <circle cx="196" cy="125" r="2" fill="#333"/>
+          <path d="M 190 125 L 182 121 L 182 129 Z" fill="#f57c00" stroke="#e65100" stroke-width="1.5"/>
+          <!-- Echo waves back up -->
+          <path d="M 145 105 Q 100 100 70 65" stroke="#43a047" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+          <!-- Fish finder screen -->
+          <rect x="200" y="20" width="50" height="35" rx="3" fill="#000"/>
+          <rect x="203" y="23" width="44" height="29" fill="#0a3d0a"/>
+          <circle cx="215" cy="37" r="2" fill="#ffeb3b"/>
+          <circle cx="230" cy="33" r="1.5" fill="#ffeb3b"/>
+          <circle cx="240" cy="42" r="1.5" fill="#ffeb3b"/>
+          <text x="225" y="15" font-size="8" fill="#333" text-anchor="middle" font-weight="700">DÒ CÁ</text>
+          <text x="65" y="150" font-size="10" fill="#0288d1" text-anchor="middle" font-weight="700">TÀU ĐÁNH CÁ</text>
+        </svg>
+      </div>
+      <div class="info-area">
+        <h4>🐟 Máy dò cá</h4>
+        <p>Ngư dân dùng máy phát sóng âm xuống nước, nhận phản xạ từ đàn cá để xác định vị trí và mật độ đàn cá.</p>
+        <span class="tag-line">💡 Giúp đánh bắt hiệu quả</span>
+      </div>
+    </div>
+
+    <!-- Phòng thu âm -->
+    <div class="app-visual-card" onclick="toggleAppDetail('studio')">
+      <div class="visual-area">
+        <svg viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+          <!-- Room -->
+          <rect x="20" y="20" width="220" height="120" fill="#f3e5f5" stroke="#7e57c2" stroke-width="2"/>
+          <!-- Foam panels on walls -->
+          <g fill="#ce93d8" stroke="#8e24aa" stroke-width="1">
+            <rect x="25" y="25" width="15" height="15"/>
+            <rect x="45" y="25" width="15" height="15"/>
+            <rect x="25" y="45" width="15" height="15"/>
+            <rect x="45" y="45" width="15" height="15"/>
+            <rect x="220" y="25" width="15" height="15"/>
+            <rect x="200" y="25" width="15" height="15"/>
+            <rect x="220" y="45" width="15" height="15"/>
+            <rect x="200" y="45" width="15" height="15"/>
+          </g>
+          <!-- Microphone -->
+          <rect x="115" y="55" width="10" height="40" fill="#333"/>
+          <ellipse cx="120" cy="55" rx="12" ry="15" fill="#555" stroke="#222" stroke-width="2"/>
+          <ellipse cx="120" cy="55" rx="8" ry="10" fill="#888"/>
+          <!-- Stand -->
+          <path d="M 105 100 L 135 100 L 130 110 L 110 110 Z" fill="#333"/>
+          <rect x="118" y="95" width="4" height="15" fill="#333"/>
+          <!-- Sound waves being absorbed by foam -->
+          <path d="M 145 65 Q 160 55 175 65 Q 190 75 205 65" stroke="#e91e63" stroke-width="2" fill="none"/>
+          <path d="M 145 75 Q 165 60 185 75 Q 205 90 225 75" stroke="#e91e63" stroke-width="2" fill="none" opacity="0.6"/>
+          <!-- Sound absorbed symbol on foam -->
+          <text x="205" y="60" font-size="14" fill="#fff" text-anchor="middle">✕</text>
+          <text x="35" y="60" font-size="14" fill="#fff" text-anchor="middle">✕</text>
+          <!-- Label -->
+          <text x="130" y="135" font-size="9" fill="#7e57c2" text-anchor="middle" font-weight="700">PHÒNG THU ÂM CÁCH ÂM</text>
+        </svg>
+      </div>
+      <div class="info-area">
+        <h4>🎤 Phòng thu âm</h4>
+        <p>Tường phủ xốp, mousse, vải nhung để <b>hấp thụ âm phản xạ</b>, tránh tiếng vang làm nhiễu bản thu.</p>
+        <span class="tag-line">💡 Âm thanh thu "sạch" hơn</span>
+      </div>
+    </div>
+
+    <!-- Đo độ sâu hồ -->
+    <div class="app-visual-card" onclick="toggleAppDetail('depth')">
+      <div class="visual-area">
+        <svg viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+          <!-- Boat -->
+          <path d="M 100 25 L 160 25 L 155 40 L 105 40 Z" fill="#43a047" stroke="#1b5e20" stroke-width="1.5"/>
+          <rect x="125" y="8" width="12" height="17" fill="#fff" stroke="#1b5e20" stroke-width="1"/>
+          <!-- Water -->
+          <rect x="0" y="50" width="260" height="110" fill="#4dd0e1" opacity="0.5"/>
+          <path d="M 0 50 Q 20 45 40 50 Q 60 55 80 50 Q 100 45 120 50 Q 140 55 160 50 Q 180 45 200 50 Q 220 55 240 50 Q 260 45 280 50" stroke="#00838f" stroke-width="2" fill="none"/>
+          <!-- Depth meter reading -->
+          <rect x="170" y="10" width="70" height="35" rx="3" fill="#000"/>
+          <text x="205" y="25" font-size="8" fill="#fff" text-anchor="middle">ĐỘ SÂU</text>
+          <text x="205" y="38" font-size="11" fill="#00e676" text-anchor="middle" font-family="monospace" font-weight="700">42 m</text>
+          <!-- Sonar waves going down -->
+          <path d="M 130 40 L 130 130" stroke="#ffeb3b" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <path d="M 130 130 Q 100 135 80 140" stroke="#ffeb3b" stroke-width="2" fill="none"/>
+          <path d="M 130 130 Q 160 135 180 140" stroke="#ffeb3b" stroke-width="2" fill="none"/>
+          <!-- Bottom -->
+          <path d="M 40 140 Q 60 130 90 138 Q 120 145 150 138 Q 180 132 210 140 Q 240 145 250 140" fill="#8d6e63" stroke="#4e342e" stroke-width="2"/>
+          <!-- Echo waves going up -->
+          <path d="M 130 130 L 130 45" stroke="#f44336" stroke-width="2" stroke-dasharray="5 3" opacity="0.7"/>
+          <!-- Depth label -->
+          <path d="M 250 50 L 250 140" stroke="#333" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M 245 50 L 255 50 M 245 140 L 255 140" stroke="#333" stroke-width="1.5"/>
+          <text x="258" y="98" font-size="9" fill="#333" font-weight="700" transform="rotate(90, 258, 98)">độ sâu</text>
+          <text x="205" y="150" font-size="9" fill="#00838f" text-anchor="middle" font-weight="700">ĐO ĐỘ SÂU HỒ</text>
+        </svg>
+      </div>
+      <div class="info-area">
+        <h4>🔊 Đo độ sâu hồ/biển</h4>
+        <p>Thiết bị phát âm xuống đáy, đo thời gian phản hồi. Công thức: <b>d = v × t / 2</b> (v ≈ 1500 m/s trong nước).</p>
+        <span class="tag-line">💡 Ứng dụng hàng hải</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail panel -->
+  <div class="app-detail" id="appDetail">
+    <h4 id="appDetailTitle">📖 Chi tiết</h4>
+    <p id="appDetailText"></p>
+  </div>
+
+  <!-- Ứng dụng trong đời sống -->
+  <div class="card mint">
+    <h3>🌍 Phản xạ âm & Môi trường</h3>
+    <p><b>Tiếng ồn</b> trong đô thị, nhà máy, giao thông... chính là các âm phản xạ hỗn loạn ảnh hưởng đến sức khỏe. Cách giảm tiếng ồn:</p>
+    <ul>
+      <li>🌳 <b>Trồng nhiều cây xanh</b> — tán lá hấp thụ và tán xạ âm.</li>
+      <li>🧱 <b>Xây tường cách âm</b> — vật liệu xốp, mềm ở mặt trong.</li>
+      <li>🪟 <b>Đóng cửa sổ, dùng rèm dày</b> — hấp thụ âm phản xạ.</li>
+      <li>🎧 <b>Đeo nút tai</b> khi ở môi trường ồn ào.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: LUYỆN TẬP (MỞ RỘNG 20 CÂU) ============ -->
+<section class="section" id="sec-quiz">
+  <div class="section-head">
+    <div class="time-tag">⏱ 10 phút</div>
+    <h2>📝 Luyện tập củng cố</h2>
+    <p>20 câu hỏi — 8 lý thuyết · 6 thực tế · 6 tính toán có lời giải chi tiết</p>
+  </div>
+
+  <div class="quiz-tabs">
+    <button class="quiz-tab active" onclick="quiz.filter('all', this)">🌟 Tất cả (20)</button>
+    <button class="quiz-tab" onclick="quiz.filter('ly-thuyet', this)">📘 Lý thuyết (8)</button>
+    <button class="quiz-tab" onclick="quiz.filter('thuc-te', this)">🌍 Thực tế (6)</button>
+    <button class="quiz-tab" onclick="quiz.filter('tinh-toan', this)">🧮 Tính toán (6)</button>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="qp-item green"><div class="num" id="qCorrect">0</div><div class="lbl">✅ Đúng</div></div>
+    <div class="qp-item red"><div class="num" id="qWrong">0</div><div class="lbl">❌ Sai</div></div>
+    <div class="qp-item gold"><div class="num" id="qScore">0.0</div><div class="lbl">🏆 Điểm/10</div></div>
+  </div>
+
+  <div class="quiz-list" id="quizList"></div>
+
+  <div class="controls" style="margin-top:20px;">
+    <button class="btn btn-pink" onclick="quiz.reset()">🔄 Làm lại</button>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: VẬT LIỆU (PREVIEW) ============ -->
+<section class="section" id="sec-material">
+  <div class="section-head">
+    <div class="time-tag preview-tag">🔮 Tiết sau · Tìm hiểu trước</div>
+    <h2>🔬 Tìm hiểu trước: Vật liệu phản xạ âm</h2>
+    <p>Xem trước nội dung sẽ học ở tiết sau — Bài 14 (Phần II: Chống ô nhiễm tiếng ồn)</p>
+  </div>
+
+  <div class="preview-banner">
+    <span class="icon">💡</span>
+    <span>Đây là nội dung <b>tìm hiểu trước</b> cho tiết sau. Các em hãy quan sát và ghi nhớ để chuẩn bị cho bài học tiếp theo về <b>chống ô nhiễm tiếng ồn</b>!</span>
+  </div>
+
+  <div class="card lavender">
+    <h3>🎨 Thử nghiệm: Bề mặt nào phản xạ âm tốt?</h3>
+    <p>Khả năng phản xạ âm phụ thuộc vào <b>bề mặt vật liệu</b>:</p>
+    <div class="material-grid" id="materialGrid"></div>
+    <div class="status-box info" id="materialStatus" style="margin-top:15px;">
+      <span class="st-icon">👆</span>
+      <span>Nhấn vào từng vật liệu để xem chi tiết</span>
+    </div>
+  </div>
+
+  <div class="card lavender">
+    <h3>📊 Kết luận sơ bộ</h3>
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:var(--mint-light);">
+        <span class="icon">🏛️</span>
+        <h4>Phản xạ tốt</h4>
+        <p>Bề mặt <b>cứng, nhẵn, phẳng</b>: tường gạch, kính, đá hoa, mặt nước...</p>
+      </div>
+      <div class="concept-card" style="border-color:var(--yellow-light);">
+        <span class="icon">🧸</span>
+        <h4>Phản xạ kém</h4>
+        <p>Bề mặt <b>mềm, xốp, gồ ghề</b>: vải, bông, xốp, thảm len, rèm...</p>
+      </div>
+    </div>
+    <div class="highlight lavender" style="margin-top:15px;">
+      <strong>🎯 Gợi mở cho tiết sau:</strong> Người ta dùng vật liệu mềm, xốp để <b>cách âm</b> — giảm tiếng ồn trong phòng thu, rạp hát, phòng karaoke. Các em hãy tìm hiểu trước: <b>Tiếng ồn là gì? Ô nhiễm tiếng ồn ảnh hưởng đến sức khỏe như thế nào?</b>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>🔔 Bài 14: Phản xạ âm — Chương IV: Âm thanh — KHTN 7</p>
+  <p class="f-teacher">GV thực hiện: Trần Phương Đông — THCS Tân An Hội</p>
+  <p style="margin-top:6px;font-size:11px;opacity:.7;">Made with <span class="heart">♥</span> for Education</p>
+</footer>
+
+<script>
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goTo(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tl-step').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'sec-sim') setTimeout(() => echoSim.draw(), 100);
+  if (id === 'sec-app') setTimeout(() => { batSim.start(); sonarSim.start(); }, 100);
+  if (id === 'sec-quiz') setTimeout(() => quiz.render(), 100);
+}
+
+// ============================================================
+// ECHO SIMULATION
+// ============================================================
+const echoSim = {
+  canvas: null, ctx: null, distance: 20, state: 'idle', startTime: 0,
+  soundSpeed: 340, animId: null,
+  init() {
+    this.canvas = document.getElementById('echoCanvas');
+    this.ctx = this.canvas.getContext('2d');
+    const slider = document.getElementById('distSlider');
+    slider.addEventListener('input', () => {
+      this.distance = parseInt(slider.value);
+      document.getElementById('distVal').textContent = this.distance + ' m';
+      this.updateInfo();
+      if (this.state === 'idle') this.draw();
+    });
+    this.draw();
+    this.updateInfo();
+  },
+  getCliffX() {
+    const minCliffX = 250, maxCliffX = 750;
+    const ratio = (this.distance - 3) / (50 - 3);
+    return minCliffX + ratio * (maxCliffX - minCliffX);
+  },
+  getTravelTime() { return (2 * this.distance) / this.soundSpeed; },
+  updateInfo() {
+    const t = this.getTravelTime();
+    document.getElementById('timeDisplay').textContent = t.toFixed(3) + ' s';
+    document.getElementById('pathDisplay').textContent = (2 * this.distance) + ' m';
+    const verdict = document.getElementById('verdictDisplay');
+    const status = document.getElementById('echoStatus');
+    if (t >= 1/15) {
+      verdict.textContent = 'Nghe rõ tiếng vang ✓';
+      verdict.style.color = 'var(--mint-dark)';
+      status.className = 'status-box success';
+      status.innerHTML = `<span class="st-icon">✅</span><span><b>t = ${t.toFixed(3)}s ≥ 1/15s</b> → <b>NGHE RÕ TIẾNG VANG!</b></span>`;
+    } else {
+      verdict.textContent = 'Không nghe tiếng vang';
+      verdict.style.color = 'var(--coral)';
+      status.className = 'status-box warning';
+      status.innerHTML = `<span class="st-icon">⚠️</span><span><b>t = ${t.toFixed(3)}s < 1/15s</b> → <b>KHÔNG NGHE TIẾNG VANG</b></span>`;
+    }
+  },
+  shout() {
+    if (this.state !== 'idle') return;
+    this.state = 'going';
+    this.startTime = performance.now();
+    this.animate();
+    document.getElementById('echoStatus').className = 'status-box info';
+    document.getElementById('echoStatus').innerHTML = `<span class="st-icon">📢</span><span>Âm đang lan truyền đến vách núi...</span>`;
+  },
+  animate() {
+    const elapsed = (performance.now() - this.startTime) / 1000;
+    const totalTime = this.getTravelTime();
+    if (this.state === 'going' && elapsed >= totalTime / 2) {
+      this.state = 'returning';
+      document.getElementById('echoStatus').className = 'status-box info';
+      document.getElementById('echoStatus').innerHTML = `<span class="st-icon">🔙</span><span>Âm phản xạ đang quay trở lại...</span>`;
+    }
+    if (this.state === 'returning' && elapsed >= totalTime) {
+      this.state = 'idle';
+      this.draw();
+      this.updateInfo();
+      return;
+    }
+    this.draw(elapsed);
+    this.animId = requestAnimationFrame(() => this.animate());
+  },
+  reset() {
+    if (this.animId) cancelAnimationFrame(this.animId);
+    this.state = 'idle';
+    this.draw();
+    this.updateInfo();
+    document.getElementById('echoStatus').className = 'status-box info';
+    document.getElementById('echoStatus').innerHTML = `<span class="st-icon">💡</span><span>Nhấn "HÉT" để bắt đầu mô phỏng.</span>`;
+  },
+  draw(elapsed = 0) {
+    const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    skyGrad.addColorStop(0, '#c8e9ff'); skyGrad.addColorStop(0.7, '#e8f6ff'); skyGrad.addColorStop(1, '#f5fbfd');
+    ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
+    this.drawCloud(ctx, 120, 70, 1);
+    this.drawCloud(ctx, 400, 50, 0.8);
+    this.drawCloud(ctx, 620, 90, 0.9);
+    const groundY = H - 90;
+    ctx.fillStyle = '#b8e6a3'; ctx.fillRect(0, groundY, W, H - groundY);
+    ctx.fillStyle = '#7ecab5'; ctx.fillRect(0, groundY, W, 4);
+    for (let x = 20; x < W; x += 40) {
+      ctx.strokeStyle = '#6bb89d'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, groundY); ctx.lineTo(x - 4, groundY - 8);
+      ctx.moveTo(x, groundY); ctx.lineTo(x, groundY - 10);
+      ctx.moveTo(x, groundY); ctx.lineTo(x + 4, groundY - 8);
+      ctx.stroke();
+    }
+    const cliffX = this.getCliffX();
+    const personX = 100;
+    this.drawCliff(ctx, cliffX, groundY, W);
+    this.drawPerson(ctx, personX, groundY, this.state !== 'idle');
+    this.drawDistanceLine(ctx, personX, cliffX, groundY + 30);
+    if (this.state === 'going') {
+      const t = elapsed / this.getTravelTime();
+      this.drawSoundWaves(ctx, personX, groundY - 60, cliffX, t * 2, '#e91e63');
+    } else if (this.state === 'returning') {
+      const t = (elapsed - this.getTravelTime()/2) / (this.getTravelTime()/2);
+      this.drawSoundWaves(ctx, cliffX, groundY - 60, personX, t, '#0288d1', true);
+    }
+    if (this.state !== 'idle') {
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(W/2 - 130, 20, 260, 40);
+      ctx.strokeStyle = this.state === 'going' ? '#e91e63' : '#0288d1'; ctx.lineWidth = 2;
+      ctx.strokeRect(W/2 - 130, 20, 260, 40);
+      ctx.fillStyle = this.state === 'going' ? '#e91e63' : '#0288d1';
+      ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText(this.state === 'going' ? '📢 ÂM ĐI →' : '🔙 ← ÂM VỀ', W/2, 46);
+    }
+  },
+  drawCloud(ctx, x, y, s) {
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.beginPath();
+    ctx.arc(x, y, 20*s, 0, Math.PI*2); ctx.arc(x+20*s, y-5*s, 25*s, 0, Math.PI*2);
+    ctx.arc(x+45*s, y, 20*s, 0, Math.PI*2); ctx.arc(x+22*s, y+8*s, 18*s, 0, Math.PI*2);
+    ctx.fill();
+  },
+  drawCliff(ctx, cliffX, groundY, W) {
+    const cliffTopY = groundY - 280;
+    ctx.fillStyle = '#a5b6c4';
+    ctx.beginPath();
+    ctx.moveTo(cliffX, groundY); ctx.lineTo(cliffX-20, groundY-100); ctx.lineTo(cliffX-10, groundY-180);
+    ctx.lineTo(cliffX-15, groundY-250); ctx.lineTo(cliffX+10, cliffTopY); ctx.lineTo(W, cliffTopY);
+    ctx.lineTo(W, groundY); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8a9daf';
+    ctx.beginPath();
+    ctx.moveTo(cliffX+5, groundY-50); ctx.lineTo(cliffX+30, groundY-120);
+    ctx.lineTo(cliffX+15, groundY-160); ctx.lineTo(cliffX-10, groundY-100);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7a8d9f'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cliffX, groundY); ctx.lineTo(cliffX-15, groundY-250); ctx.lineTo(cliffX+10, cliffTopY);
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(cliffX+10, cliffTopY); ctx.lineTo(W, cliffTopY);
+    ctx.lineTo(W, cliffTopY+15); ctx.lineTo(cliffX+20, cliffTopY+8);
+    ctx.closePath(); ctx.fill();
+  },
+  drawPerson(ctx, x, groundY, isShouting) {
+    ctx.fillStyle = '#ffcc99'; ctx.beginPath(); ctx.arc(x, groundY-95, 18, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#5a3a2a'; ctx.beginPath(); ctx.arc(x, groundY-103, 18, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.arc(x-6, groundY-97, 2, 0, Math.PI*2); ctx.arc(x+6, groundY-97, 2, 0, Math.PI*2); ctx.fill();
+    if (isShouting) {
+      ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.ellipse(x+12, groundY-88, 5, 4, 0, 0, Math.PI*2); ctx.fill();
+    } else {
+      ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, groundY-88, 5, 0, Math.PI); ctx.stroke();
+    }
+    ctx.fillStyle = '#e91e63';
+    ctx.beginPath(); ctx.moveTo(x-15, groundY-75); ctx.lineTo(x+15, groundY-75);
+    ctx.lineTo(x+12, groundY-30); ctx.lineTo(x-12, groundY-30); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#2c3e50'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x-8, groundY-30); ctx.lineTo(x-8, groundY-5);
+    ctx.moveTo(x+8, groundY-30); ctx.lineTo(x+8, groundY-5); ctx.stroke();
+    ctx.fillStyle = '#2c3e50';
+    ctx.beginPath(); ctx.ellipse(x-8, groundY-3, 8, 4, 0, 0, Math.PI*2);
+    ctx.ellipse(x+8, groundY-3, 8, 4, 0, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#ffcc99'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(x-12, groundY-70); ctx.lineTo(x-25, groundY-40);
+    ctx.moveTo(x+12, groundY-70); ctx.lineTo(x+25, groundY-40); ctx.stroke();
+    if (isShouting) {
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.beginPath(); ctx.roundRect(x+25, groundY-135, 55, 30, 15); ctx.fill();
+      ctx.strokeStyle = '#e91e63'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#e91e63'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText('A!', x+52, groundY-113);
+    }
+  },
+  drawDistanceLine(ctx, x1, x2, y) {
+    ctx.strokeStyle = '#8a5a3a'; ctx.setLineDash([8, 5]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#8a5a3a';
+    ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x1+10, y-5); ctx.lineTo(x1+10, y+5); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x2, y); ctx.lineTo(x2-10, y-5); ctx.lineTo(x2-10, y+5); ctx.closePath(); ctx.fill();
+    const midX = (x1 + x2) / 2;
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.beginPath(); ctx.roundRect(midX-40, y-30, 80, 22, 11); ctx.fill();
+    ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#8a5a3a'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(this.distance + ' m', midX, y - 13);
+  },
+  drawSoundWaves(ctx, fromX, fromY, toX, progress, color, isReturning = false) {
+    const currentX = isReturning ? fromX - (fromX - toX) * progress : fromX + (toX - fromX) * progress;
+    const numWaves = 4, waveSpacing = 40;
+    ctx.strokeStyle = color; ctx.lineCap = 'round';
+    for (let i = 0; i < numWaves; i++) {
+      const waveX = currentX - (isReturning ? -1 : 1) * i * waveSpacing;
+      const opacity = 1 - i * 0.22;
+      if (opacity <= 0) continue;
+      ctx.globalAlpha = opacity; ctx.lineWidth = 3 - i * 0.5;
+      ctx.beginPath();
+      ctx.arc(waveX, fromY, 20 + i * 8, isReturning ? 0 : Math.PI, isReturning ? Math.PI : 0, !isReturning);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = color; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(currentX, fromY, 30, isReturning ? -Math.PI/3 : Math.PI - Math.PI/3, isReturning ? Math.PI/3 : 2*Math.PI/3, !isReturning);
+    ctx.stroke();
+  }
+};
+
+// ============================================================
+// BAT SIMULATION (Dơi định vị)
+// ============================================================
+const batSim = {
+  canvas: null, ctx: null, animId: null, time: 0, phase: 'fly',
+  bat: { x: 80, y: 130, angle: 0 },
+  moth: { x: 380, y: 110, angle: 0 },
+  waves: [],
+  init() {
+    this.canvas = document.getElementById('batCanvas');
+    if (!this.canvas) return;
+    this.ctx = this.canvas.getContext('2d');
+    this.reset();
+  },
+  reset() {
+    this.time = 0;
+    this.phase = 'fly';
+    this.bat = { x: 80, y: 130, angle: 0 };
+    this.moth = { x: 380, y: 110, angle: 0 };
+    this.waves = [];
+  },
+  start() {
+    if (!this.canvas) this.init();
+    if (this.animId) return;
+    this.loop();
+  },
+  loop() {
+    this.time += 1;
+    this.update();
+    this.draw();
+    this.animId = requestAnimationFrame(() => this.loop());
+  },
+  update() {
+    // Moth moves gently
+    this.moth.x = 380 + Math.sin(this.time * 0.02) * 20;
+    this.moth.y = 110 + Math.cos(this.time * 0.03) * 15;
+    
+    // Bat hovers
+    this.bat.y = 130 + Math.sin(this.time * 0.05) * 5;
+    
+    // Emit waves periodically
+    if (this.time % 90 === 0) {
+      this.waves.push({
+        type: 'out',
+        x: this.bat.x + 25, y: this.bat.y,
+        r: 0, maxR: 250, alpha: 1
+      });
+    }
+    
+    // Update waves
+    this.waves.forEach(w => {
+      w.r += 2.5;
+      w.alpha = Math.max(0, 1 - w.r / w.maxR);
+      if (w.r > w.maxR) w.alpha = 0;
+    });
+    
+    // Check if wave reaches moth
+    this.waves.forEach(w => {
+      if (w.type === 'out' && w.alpha > 0) {
+        const dx = w.x + w.r - this.moth.x;
+        const dy = w.y - this.moth.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (Math.abs(dist - 0) < 15 && !w.reflected) {
+          w.reflected = true;
+          // Create echo wave going back
+          this.waves.push({
+            type: 'back',
+            startX: this.moth.x, startY: this.moth.y,
+            endX: this.bat.x + 25, endY: this.bat.y,
+            progress: 0, alpha: 1
+          });
+        }
+      }
+    });
+    
+    // Update echo waves
+    this.waves.forEach(w => {
+      if (w.type === 'back') {
+        w.progress += 0.02;
+        w.alpha = Math.max(0, 1 - w.progress);
+      }
+    });
+    
+    // Remove finished waves
+    this.waves = this.waves.filter(w => w.alpha > 0.01);
+  },
+  draw() {
+    const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+    // Night sky
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#1a1a2e'); grad.addColorStop(1, '#16213e');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    // Stars
+    for (let i = 0; i < 30; i++) {
+      const sx = (i * 97) % W, sy = (i * 53) % H;
+      const twinkle = 0.5 + Math.sin(this.time * 0.05 + i) * 0.5;
+      ctx.fillStyle = `rgba(255,255,255,${twinkle * 0.7})`;
+      ctx.beginPath(); ctx.arc(sx, sy, 1, 0, Math.PI*2); ctx.fill();
+    }
+    // Moon
+    ctx.fillStyle = '#fff9c4';
+    ctx.beginPath(); ctx.arc(W - 50, 40, 20, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
+    ctx.beginPath(); ctx.arc(W - 55, 35, 20, 0, Math.PI*2); ctx.fill();
+    
+    // Draw waves
+    this.waves.forEach(w => {
+      if (w.type === 'out') {
+        ctx.strokeStyle = `rgba(126,87,194,${w.alpha * 0.8})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, -Math.PI * 0.6, Math.PI * 0.6);
+        ctx.stroke();
+      } else if (w.type === 'back') {
+        const cx = w.startX + (w.endX - w.startX) * w.progress;
+        const cy = w.startY + (w.endY - w.startY) * w.progress;
+        ctx.strokeStyle = `rgba(67,160,71,${w.alpha * 0.9})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 15, 0, Math.PI*2);
+        ctx.stroke();
+      }
+    });
+    
+    // Draw bat
+    this.drawBat(ctx, this.bat.x, this.bat.y);
+    // Draw moth
+    this.drawMoth(ctx, this.moth.x, this.moth.y);
+    
+    // Labels
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = 'bold 12px Segoe UI';
+    ctx.textAlign = 'left';
+    ctx.fillText('🦇 DƠI PHÁT SIÊU ÂM', 15, 25);
+    ctx.fillStyle = 'rgba(126,87,194,1)';
+    ctx.fillText('─── sóng siêu âm', 15, 45);
+    ctx.fillStyle = 'rgba(67,160,71,1)';
+    ctx.fillText('─── sóng phản xạ', 15, 62);
+  },
+  drawBat(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Body
+    ctx.fillStyle = '#4a4a5e';
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 12, 0, 0, Math.PI*2); ctx.fill();
+    // Wings (flapping)
+    const flap = Math.sin(this.time * 0.3) * 0.4;
+    ctx.save();
+    ctx.rotate(flap);
+    ctx.fillStyle = '#3a3a4e';
+    ctx.beginPath();
+    ctx.moveTo(-8, -8); ctx.quadraticCurveTo(-30, -25, -35, -5);
+    ctx.quadraticCurveTo(-28, 0, -8, 5); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.rotate(-flap);
+    ctx.beginPath();
+    ctx.moveTo(8, -8); ctx.quadraticCurveTo(30, -25, 35, -5);
+    ctx.quadraticCurveTo(28, 0, 8, 5); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // Head
+    ctx.fillStyle = '#4a4a5e';
+    ctx.beginPath(); ctx.arc(20, 0, 8, 0, Math.PI*2); ctx.fill();
+    // Ears
+    ctx.beginPath();
+    ctx.moveTo(15, -8); ctx.lineTo(18, -18); ctx.lineTo(22, -8); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(20, -8); ctx.lineTo(23, -18); ctx.lineTo(27, -8); ctx.closePath(); ctx.fill();
+    // Eyes
+    ctx.fillStyle = '#ffeb3b';
+    ctx.beginPath(); ctx.arc(23, -2, 2, 0, Math.PI*2); ctx.fill();
+    // Mouth open
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(26, 3, 3, 0, Math.PI); ctx.stroke();
+    ctx.restore();
+  },
+  drawMoth(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Wings
+    const flap = Math.sin(this.time * 0.4) * 0.3;
+    ctx.save();
+    ctx.rotate(flap);
+    ctx.fillStyle = '#ffcc80';
+    ctx.beginPath(); ctx.ellipse(-8, -4, 10, 6, -0.5, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#e65100'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.rotate(-flap);
+    ctx.beginPath(); ctx.ellipse(8, -4, 10, 6, 0.5, 0, Math.PI*2); ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    // Body
+    ctx.fillStyle = '#8d6e63';
+    ctx.beginPath(); ctx.ellipse(0, 0, 6, 8, 0, 0, Math.PI*2); ctx.fill();
+    // Eyes
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.arc(-2, -3, 1.5, 0, Math.PI*2); ctx.arc(2, -3, 1.5, 0, Math.PI*2); ctx.fill();
+    // Antennae
+    ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-3, -6); ctx.quadraticCurveTo(-8, -14, -10, -12);
+    ctx.moveTo(3, -6); ctx.quadraticCurveTo(8, -14, 10, -12);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+// ============================================================
+// SONAR SIMULATION (Sonar tàu ngầm)
+// ============================================================
+const sonarSim = {
+  canvas: null, ctx: null, animId: null, time: 0, waves: [],
+  init() {
+    this.canvas = document.getElementById('sonarCanvas');
+    if (!this.canvas) return;
+    this.ctx = this.canvas.getContext('2d');
+    this.reset();
+  },
+  reset() {
+    this.time = 0;
+    this.waves = [];
+    this.depth = 180;
+  },
+  start() {
+    if (!this.canvas) this.init();
+    if (this.animId) return;
+    this.loop();
+  },
+  loop() {
+    this.time += 1;
+    this.update();
+    this.draw();
+    this.animId = requestAnimationFrame(() => this.loop());
+  },
+  update() {
+    // Emit wave every 60 frames
+    if (this.time % 60 === 0) {
+      this.waves.push({ y: 80, phase: 'down', alpha: 1, x: 250 });
+    }
+    // Update waves
+    this.waves.forEach(w => {
+      if (w.phase === 'down') {
+        w.y += 3;
+        if (w.y >= 80 + this.depth - 20) {
+          w.phase = 'up';
+        }
+      } else {
+        w.y -= 3;
+        if (w.y <= 80) w.alpha = 0;
+      }
+      w.alpha = Math.max(0, w.alpha - 0.005);
+    });
+    this.waves = this.waves.filter(w => w.alpha > 0);
+  },
+  draw() {
+    const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+    // Sky
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 80);
+    skyGrad.addColorStop(0, '#87ceeb'); skyGrad.addColorStop(1, '#b3e5fc');
+    ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, 80);
+    // Sea
+    const seaGrad = ctx.createLinearGradient(0, 80, 0, H);
+    seaGrad.addColorStop(0, '#4dd0e1'); seaGrad.addColorStop(0.5, '#0288d1'); seaGrad.addColorStop(1, '#01579b');
+    ctx.fillStyle = seaGrad; ctx.fillRect(0, 80, W, H - 80);
+    // Sea surface waves
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x < W; x += 5) {
+      const y = 80 + Math.sin(x * 0.05 + this.time * 0.03) * 3;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    // Seafloor
+    const floorY = 80 + this.depth;
+    ctx.fillStyle = '#8d6e63';
+    ctx.beginPath();
+    ctx.moveTo(0, floorY);
+    for (let x = 0; x < W; x += 20) {
+      ctx.lineTo(x, floorY + Math.sin(x * 0.05) * 8);
+    }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+    // Rocks on floor
+    ctx.fillStyle = '#5d4037';
+    ctx.beginPath(); ctx.ellipse(80, floorY, 15, 8, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(420, floorY + 5, 12, 6, 0, 0, Math.PI*2); ctx.fill();
+    
+    // Draw waves
+    this.waves.forEach(w => {
+      if (w.phase === 'down') {
+        ctx.strokeStyle = `rgba(255,235,59,${w.alpha})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(w.x - 15, w.y); ctx.lineTo(w.x + 15, w.y);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = `rgba(244,67,54,${w.alpha})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(w.x - 15, w.y); ctx.lineTo(w.x + 15, w.y);
+        ctx.stroke();
+      }
+    });
+    
+    // Draw ship
+    this.drawShip(ctx, 250, 60);
+    // Draw sound emission
+    ctx.strokeStyle = 'rgba(255,235,59,.7)'; ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(250, 80); ctx.lineTo(250, floorY); ctx.stroke();
+    ctx.setLineDash([]);
+    
+    // Depth indicator line
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(W - 30, 80); ctx.lineTo(W - 30, floorY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Segoe UI'; ctx.textAlign = 'right';
+    ctx.fillText('độ sâu', W - 35, (80 + floorY) / 2 - 5);
+    ctx.fillStyle = 'rgba(255,255,255,.3)';
+    ctx.fillRect(W - 35, 80, 10, floorY - 80);
+    ctx.fillStyle = '#00e676';
+    ctx.fillRect(W - 35, 80, 10, (floorY - 80) * 0.5);
+    
+    // Info panel
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
+    ctx.beginPath(); ctx.roundRect(15, 15, 120, 55, 8); ctx.fill();
+    ctx.strokeStyle = '#00e676'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Segoe UI'; ctx.textAlign = 'left';
+    ctx.fillText('SONAR', 25, 32);
+    ctx.fillStyle = '#00e676'; ctx.font = 'bold 14px monospace';
+    ctx.fillText('48 m', 25, 55);
+  },
+  drawShip(ctx, x, y) {
+    // Hull
+    ctx.fillStyle = '#455a64';
+    ctx.beginPath();
+    ctx.moveTo(x - 40, y + 10); ctx.lineTo(x + 40, y + 10);
+    ctx.lineTo(x + 30, y + 30); ctx.lineTo(x - 30, y + 30);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#263238'; ctx.lineWidth = 1.5; ctx.stroke();
+    // Cabin
+    ctx.fillStyle = '#f5f5f5';
+    ctx.fillRect(x - 20, y - 15, 40, 25);
+    ctx.strokeStyle = '#455a64'; ctx.lineWidth = 1; ctx.stroke();
+    // Windows
+    ctx.fillStyle = '#4fc3f7';
+    ctx.fillRect(x - 15, y - 10, 8, 6);
+    ctx.fillRect(x - 3, y - 10, 8, 6);
+    ctx.fillRect(x + 8, y - 10, 8, 6);
+    // Mast
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y - 15); ctx.lineTo(x, y - 35); ctx.stroke();
+    ctx.fillStyle = '#e53935';
+    ctx.beginPath(); ctx.arc(x, y - 38, 3, 0, Math.PI*2); ctx.fill();
+    // Antenna
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x - 15, y + 10); ctx.lineTo(x - 15, y + 20); ctx.stroke();
+    ctx.fillStyle = '#ffeb3b';
+    ctx.beginPath(); ctx.arc(x - 15, y + 22, 2.5, 0, Math.PI*2); ctx.fill();
+  }
+};
+
+// ============================================================
+// APP DETAIL TOGGLE
+// ============================================================
+const appDetails = {
+  med: { title: '🏥 Siêu âm y tế', text: 'Máy siêu âm phát ra sóng âm tần số rất cao (trên 20 000 Hz) vào cơ thể. Khi gặp các mô khác nhau (xương, cơ, mỡ, thai nhi), sóng phản xạ trở lại với cường độ khác nhau. Máy tính xử lý các tín hiệu này và tạo ra hình ảnh. Ưu điểm: an toàn, không gây hại như tia X, có thể dùng cho thai phụ và trẻ em.' },
+  fish: { title: '🐟 Máy dò cá (Fish finder)', text: 'Máy phát sóng âm tần số cao xuống nước từ tàu cá. Khi sóng gặp đàn cá, bong bóng cá hoặc đáy biển, chúng phản xạ trở lại. Căn cứ vào thời gian phản hồi và cường độ tín hiệu, máy xác định được vị trí, độ sâu và mật độ đàn cá → giúp ngư dân đánh bắt hiệu quả hơn.' },
+  studio: { title: '🎤 Phòng thu âm cách âm', text: 'Trong phòng thu âm, âm phản xạ từ tường sẽ hòa lẫn với âm trực tiếp gây nhiễu và tạo tiếng vang không mong muốn. Người ta phủ tường bằng vật liệu mềm, xốp (mousse, bông thủy tinh, vải nhung) để HẤP THỤ âm phản xạ. Kết quả là âm thanh thu được "sạch", rõ, không bị vang.' },
+  depth: { title: '🔊 Đo độ sâu hồ/biển', text: 'Thiết bị đo độ sâu phát âm thanh xuống đáy. Âm truyền trong nước với vận tốc khoảng 1500 m/s (nhanh gấp 4,4 lần trong không khí). Thời gian từ lúc phát đến lúc nhận phản xạ là t, độ sâu được tính theo công thức: d = v × t / 2 (chia 2 vì âm đi cả đi lẫn về).' }
+};
+
+function toggleAppDetail(key) {
+  const panel = document.getElementById('appDetail');
+  const title = document.getElementById('appDetailTitle');
+  const text = document.getElementById('appDetailText');
+  const data = appDetails[key];
+  if (panel.classList.contains('show') && title.textContent === data.title) {
+    panel.classList.remove('show');
+    return;
+  }
+  title.textContent = data.title;
+  text.textContent = data.text;
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ============================================================
+// MATERIAL COMPARISON
+// ============================================================
+const materials = [
+  { name: 'Tường gạch', icon: '🧱', reflect: 95, color: '#e91e63', desc: 'Cứng, nhẵn → phản xạ âm rất tốt, tạo tiếng vang rõ' },
+  { name: 'Kính', icon: '🪟', reflect: 90, color: '#ff5722', desc: 'Cứng, nhẵn → phản xạ âm tốt, âm dội lại mạnh' },
+  { name: 'Mặt nước', icon: '💧', reflect: 85, color: '#0288d1', desc: 'Phẳng, nhẵn → phản xạ âm khá tốt, thường nghe vang trên mặt hồ' },
+  { name: 'Tường gỗ', icon: '🪵', reflect: 60, color: '#8d6e63', desc: 'Trung bình → phản xạ một phần, hấp thụ một phần' },
+  { name: 'Tường xốp', icon: '📦', reflect: 30, color: '#7e57c2', desc: 'Xốp, có lỗ → hấp thụ âm tốt, dùng làm cách âm' },
+  { name: 'Rèm vải', icon: '🧵', reflect: 20, color: '#f9a825', desc: 'Mềm, mỏng → hấp thụ âm, giảm tiếng vang trong phòng' },
+  { name: 'Thảm len', icon: '🧶', reflect: 15, color: '#26a69a', desc: 'Mềm, xốp → hấp thụ âm rất tốt, gần như không phản xạ' },
+  { name: 'Bông tiêu âm', icon: '☁️', reflect: 5, color: '#43a047', desc: 'Cực xốp → hấp thụ âm gần như hoàn toàn, dùng trong phòng thu' }
+];
+
+function renderMaterials() {
+  const grid = document.getElementById('materialGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  materials.forEach((mat, i) => {
+    const card = document.createElement('div');
+    card.className = 'material-card';
+    card.onclick = () => selectMaterial(i, card);
+    card.innerHTML = `
+      <span class="mat-icon">${mat.icon}</span>
+      <h4>${mat.name}</h4>
+      <div class="reflect-bar"><div class="reflect-fill" style="width:${mat.reflect}%; background:${mat.color};"></div></div>
+      <div class="reflect-text" style="color:${mat.color};">Phản xạ ${mat.reflect}%</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function selectMaterial(idx, card) {
+  document.querySelectorAll('.material-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  const mat = materials[idx];
+  const status = document.getElementById('materialStatus');
+  let level = mat.reflect >= 80 ? 'RẤT TỐT' : mat.reflect >= 50 ? 'TRUNG BÌNH' : mat.reflect >= 20 ? 'KÉM' : 'RẤT KÉM';
+  let levelColor = mat.reflect >= 80 ? '#43a047' : mat.reflect >= 50 ? '#f9a825' : '#e53935';
+  let cls = mat.reflect >= 80 ? 'success' : mat.reflect >= 50 ? 'info' : 'warning';
+  status.className = 'status-box ' + cls;
+  status.innerHTML = `<span class="st-icon">${mat.icon}</span><span><b>${mat.name}</b> — Phản xạ <b style="color:${levelColor};">${level}</b> (${mat.reflect}%)<br><small style="opacity:.85;font-weight:600;">${mat.desc}</small></span>`;
+}
+
+// ============================================================
+// QUIZ (20 CÂU: 8 lý thuyết + 6 thực tế + 6 tính toán)
+// ============================================================
+const quizData = [
+  // ===== NHÓM 1: LÝ THUYẾT (8 câu) =====
+  { type: 'ly-thuyet', q: 'Âm dội lại khi gặp một vật chắn gọi là gì?',
+    opts: ['Âm trực tiếp', 'Âm phản xạ', 'Tiếng vang', 'Siêu âm'],
+    ans: 1, exp: 'Âm dội lại khi gặp vật chắn gọi là ÂM PHẢN XẠ. Nếu âm phản xạ nghe được tách biệt thì gọi là tiếng vang.' },
+  { type: 'ly-thuyet', q: 'Tiếng vang là gì?',
+    opts: ['Là âm thanh phát ra từ nguồn', 'Là âm phản xạ nghe cách âm trực tiếp ít nhất 1/15 giây', 'Là âm thanh rất to', 'Là âm thanh có tần số cao'],
+    ans: 1, exp: 'Tiếng vang là âm phản xạ nghe được cách biệt với âm trực tiếp ít nhất 1/15 giây (~0,067s).' },
+  { type: 'ly-thuyet', q: 'Để nghe được tiếng vang, người nói phải đứng cách vật chắn ít nhất bao nhiêu mét? (vận tốc âm là 340 m/s)',
+    opts: ['5 mét', '11,3 mét', '20 mét', '50 mét'],
+    ans: 1, exp: 'Ta có t = 2d/v ≥ 1/15 → d ≥ 340/(15×2) ≈ 11,3 mét. Vậy cần cách vật chắn ít nhất khoảng 11,3 mét.' },
+  { type: 'ly-thuyet', q: 'Công thức tính khoảng cách từ người đến vật chắn để nghe được tiếng vang là:',
+    opts: ['d = v × t', 'd = v × t / 2', 'd = 2 × v × t', 'd = v / (2t)'],
+    ans: 1, exp: 'Quãng đường âm đi cả đi lẫn về = v × t = 2 × d. Vậy d = v × t / 2.' },
+  { type: 'ly-thuyet', q: 'Một người hét to, sau 0,5 giây nghe được tiếng vang. Người đó đứng cách vật chắn bao xa? (v = 340 m/s)',
+    opts: ['85 m', '170 m', '42,5 m', '340 m'],
+    ans: 0, exp: 'Quãng đường âm đi = 340 × 0,5 = 170 m (cả đi và về). Khoảng cách d = 170/2 = 85 mét.' },
+  { type: 'ly-thuyet', q: 'Vật liệu nào sau đây phản xạ âm TỐT NHẤT?',
+    opts: ['Thảm len', 'Xốp', 'Tường gạch', 'Rèm vải'],
+    ans: 2, exp: 'Tường gạch có bề mặt cứng, nhẵn nên phản xạ âm rất tốt. Thảm len, xốp, rèm vải mềm nên hấp thụ âm, phản xạ kém.' },
+  { type: 'ly-thuyet', q: 'Trong phòng hòa nhạc, người ta thường dùng vật liệu gì để giảm tiếng vang?',
+    opts: ['Kính', 'Đá hoa', 'Xốp, thảm, rèm vải mềm', 'Tường bê tông'],
+    ans: 2, exp: 'Vật liệu mềm, xốp như xốp, thảm, rèm vải hấp thụ âm tốt → giảm tiếng vang, giúp âm thanh nghe rõ hơn.' },
+  { type: 'ly-thuyet', q: 'Hiện tượng nào sau đây KHÔNG phải là tiếng vang?',
+    opts: ['Đứng trước vách núi hét to, nghe tiếng dội lại', 'Nói trong hang động, nghe tiếng vọng', 'Nói trong phòng nhỏ, nghe giọng nói của mình', 'Xuống giếng sâu nói, nghe tiếng vang'],
+    ans: 2, exp: 'Nói trong phòng nhỏ, khoảng cách đến tường < 11,3m → âm phản xạ hòa lẫn với âm trực tiếp, KHÔNG nghe tiếng vang. Đây chỉ là âm phản xạ, không phải tiếng vang.' },
+
+  // ===== NHÓM 2: THỰC TẾ (6 câu) =====
+  { type: 'thuc-te', q: 'Tại sao khi nói trong phòng nhỏ, ta không nghe tiếng vang?',
+    opts: ['Vì phòng nhỏ không có âm phản xạ', 'Vì âm phản xạ hòa lẫn với âm trực tiếp (khoảng cách < 11,3m)', 'Vì phòng nhỏ âm thanh bị hấp thụ hết', 'Vì tai ta không nghe được âm nhỏ'],
+    ans: 1, exp: 'Phòng nhỏ có khoảng cách đến tường < 11,3m → âm phản xạ đến tai quá nhanh, hòa lẫn với âm trực tiếp → tai không phân biệt được, không nghe thấy tiếng vang (nhưng vẫn có âm phản xạ).' },
+  { type: 'thuc-te', q: 'Dơi định vị con mồi trong bóng tối bằng cách nào?',
+    opts: ['Nhìn bằng mắt trong bóng tối', 'Phát ra sóng siêu âm, nhận sóng phản xạ', 'Ngửi mùi con mồi', 'Cảm nhận nhiệt độ'],
+    ans: 1, exp: 'Dơi phát ra sóng siêu âm (>20 000 Hz), sóng này đập vào con mồi và phản xạ trở lại. Dơi dựa vào thời gian phản hồi để xác định vị trí con mồi.' },
+  { type: 'thuc-te', q: 'Tàu ngầm dùng thiết bị gì để đo độ sâu đáy biển?',
+    opts: ['La bàn', 'Sonar', 'Kính viễn vọng', 'Nhiệt kế'],
+    ans: 1, exp: 'Sonar (Sound Navigation And Ranging) phát xung siêu âm xuống đáy biển, đo thời gian phản hồi để tính độ sâu.' },
+  { type: 'thuc-te', q: 'Tại sao khi nói trong phòng có nhiều đồ đạc mềm, tiếng nói nghe "ấm" hơn phòng trống?',
+    opts: ['Vì phòng có nhiều ánh sáng hơn', 'Vì đồ đạc mềm hấp thụ âm phản xạ, giảm tiếng vang', 'Vì phòng kín hơn', 'Vì nhiệt độ phòng cao hơn'],
+    ans: 1, exp: 'Đồ đạc mềm (thảm, rèm, ghế sofa, gối...) hấp thụ âm phản xạ, làm giảm tiếng vang, giúp âm thanh nghe tự nhiên, ấm áp hơn.' },
+  { type: 'thuc-te', q: 'Người ta thường trồng nhiều cây xanh quanh trường học để làm gì?',
+    opts: ['Chỉ để làm cảnh', 'Hấp thụ và tán xạ âm thanh, giảm tiếng ồn', 'Chỉ để tạo bóng mát', 'Để hút nước mưa'],
+    ans: 1, exp: 'Tán lá cây xanh hấp thụ và tán xạ âm thanh, làm giảm tiếng ồn từ đường phố, nhà máy... giúp môi trường học tập yên tĩnh hơn.' },
+  { type: 'thuc-te', q: 'Tại sao trong hang động lớn, nói chuyện thường nghe tiếng vọng rất rõ?',
+    opts: ['Vì hang có không khí loãng', 'Vì khoảng cách đến vách đá lớn (>11,3m) và vách đá cứng, nhẵn', 'Vì hang tối', 'Vì hang có nhiều nước'],
+    ans: 1, exp: 'Hang động lớn có khoảng cách đến vách đá xa (>11,3m) và vách đá cứng, nhẵn → âm phản xạ mạnh, tách biệt với âm trực tiếp → nghe tiếng vọng rất rõ.' },
+
+  // ===== NHÓM 3: TÍNH TOÁN (6 câu) =====
+  { type: 'tinh-toan', q: 'Một người đứng cách vách núi 20 m, hét lên. Với vận tốc âm 340 m/s, sau bao lâu người đó nghe được tiếng vang?',
+    opts: ['0,118 s', '0,059 s', '0,236 s', '0,033 s'],
+    ans: 0, exp: '<div class="step">Bước 1: Quãng đường âm đi = 2 × d = 2 × 20 = 40 m</div><div class="step">Bước 2: t = s/v = 40/340 ≈ 0,118 s</div><div class="step">Vì 0,118 s > 1/15 s ≈ 0,067 s → Nghe rõ tiếng vang</div>' },
+  { type: 'tinh-toan', q: 'Một người hét to, sau 1,5 giây nghe được tiếng vang. Người đó đứng cách vật chắn bao xa? (v = 340 m/s)',
+    opts: ['510 m', '255 m', '170 m', '340 m'],
+    ans: 1, exp: '<div class="step">Quãng đường âm đi = v × t = 340 × 1,5 = 510 m (cả đi lẫn về)</div><div class="step">d = 510/2 = 255 m</div><div class="step">Vậy người đó đứng cách vật chắn 255 mét</div>' },
+  { type: 'tinh-toan', q: 'Để nghe được tiếng vang, một học sinh phải đứng cách tường ít nhất bao nhiêu mét? Biết vận tốc âm trong không khí 340 m/s và tai người phân biệt được âm phản xạ khi cách âm trực tiếp ≥ 1/15 giây.',
+    opts: ['≈ 5,7 m', '≈ 11,3 m', '≈ 22,7 m', '≈ 45,3 m'],
+    ans: 1, exp: '<div class="step">Điều kiện: t ≥ 1/15 s</div><div class="step">t = 2d/v ≥ 1/15 → d ≥ v/(15 × 2) = 340/30 ≈ 11,3 m</div><div class="step">Vậy học sinh phải đứng cách tường ít nhất 11,3 mét</div>' },
+  { type: 'tinh-toan', q: 'Tàu ngầm phát sóng siêu âm xuống đáy biển, sau 0,2 giây nhận được sóng phản xạ. Biết vận tốc âm trong nước biển là 1500 m/s. Độ sâu đáy biển là:',
+    opts: ['150 m', '300 m', '75 m', '375 m'],
+    ans: 0, exp: '<div class="step">Quãng đường sóng đi = v × t = 1500 × 0,2 = 300 m (cả đi và về)</div><div class="step">Độ sâu d = 300/2 = 150 m</div><div class="step">Vậy đáy biển sâu 150 mét</div>' },
+  { type: 'tinh-toan', q: 'Máy sonar trên tàu đo được thời gian từ lúc phát đến lúc nhận phản xạ là 0,4 giây. Biết vận tốc âm trong nước là 1500 m/s. Độ sâu đáy biển là:',
+    opts: ['600 m', '300 m', '150 m', '1200 m'],
+    ans: 1, exp: '<div class="step">Quãng đường âm đi và về: s = v × t = 1500 × 0,4 = 600 m</div><div class="step">Độ sâu = s/2 = 600/2 = 300 m</div><div class="step">Vậy đáy biển sâu 300 mét</div>' },
+  { type: 'tinh-toan', q: 'Một người đứng trước vách đá, hét lên và nghe được tiếng vang sau 0,8 giây. Hỏi người đó có nghe rõ tiếng vang không? Biết vận tốc âm trong không khí là 340 m/s.',
+    opts: ['Không nghe rõ vì t < 1/15 s', 'Nghe rõ vì t > 1/15 s và khoảng cách > 11,3 m', 'Không xác định được', 'Chỉ nghe thấy âm thanh nhỏ'],
+    ans: 1, exp: '<div class="step">t = 0,8 s</div><div class="step">So sánh: 0,8 s > 1/15 s ≈ 0,067 s → Đủ điều kiện nghe tiếng vang</div><div class="step">Khoảng cách: d = v × t / 2 = 340 × 0,8 / 2 = 136 m > 11,3 m</div><div class="step">Vậy người đó nghe rõ tiếng vang</div>' }
+];
+
+const quiz = {
+  correct: 0, wrong: 0, answered: new Set(), filterType: 'all',
+  
+  filter(type, btn) {
+    this.filterType = type;
+    document.querySelectorAll('.quiz-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    this.render();
+  },
+  
+  render() {
+    this.correct = 0;
+    this.wrong = 0;
+    this.answered = new Set();
+    const list = document.getElementById('quizList');
+    list.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    const filtered = quizData.filter(q => this.filterType === 'all' || q.type === this.filterType);
+    
+    filtered.forEach((item, idx) => {
+      const card = document.createElement('div');
+      const typeClass = item.type === 'tinh-toan' ? 'calc' : (item.type === 'thuc-te' ? 'real' : '');
+      card.className = 'quiz-q ' + typeClass;
+      card.id = 'qz-' + idx;
+      const typeLabel = item.type === 'ly-thuyet' ? 'Lý thuyết' : (item.type === 'thuc-te' ? 'Thực tế' : 'Tính toán');
+      const typeClassTag = item.type;
+      card.innerHTML = `
+        <div class="quiz-q-head">
+          <div class="quiz-q-num">${idx + 1}</div>
+          <span class="quiz-q-tag ${typeClassTag}">${typeLabel}</span>
+        </div>
+        <div class="quiz-q-text">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((opt, i) => `
+            <div class="quiz-opt" onclick="quiz.answer(${idx}, ${i})">
+              <span class="quiz-letter">${letters[i]}</span>
+              <span>${opt}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="quiz-explain" id="qz-exp-${idx}">
+          <b>💡 Giải thích:</b> ${item.exp}
+        </div>
+      `;
+      list.appendChild(card);
+    });
+    // Store filtered reference
+    this.filtered = filtered;
+    this.updateScore();
+  },
+  
+  answer(qIdx, optIdx) {
+    if (this.answered.has(qIdx)) return;
+    this.answered.add(qIdx);
+    const card = document.getElementById('qz-' + qIdx);
+    const opts = card.querySelectorAll('.quiz-opt');
+    const item = this.filtered[qIdx];
+    opts.forEach(o => o.classList.add('disabled'));
+    opts[item.ans].classList.add('correct');
+    if (optIdx === item.ans) { this.correct++; card.classList.add('correct'); }
+    else { this.wrong++; opts[optIdx].classList.add('wrong'); card.classList.add('wrong'); }
+    document.getElementById('qz-exp-' + qIdx).classList.add('show');
+    this.updateScore();
+  },
+  
+  updateScore() {
+    document.getElementById('qCorrect').textContent = this.correct;
+    document.getElementById('qWrong').textContent = this.wrong;
+    const total = this.filtered ? this.filtered.length : quizData.length;
+    const score = (this.correct / total * 10).toFixed(1);
+    document.getElementById('qScore').textContent = score;
+  },
+  
+  reset() {
+    this.render();
+    window.scrollTo({ top: document.getElementById('sec-quiz').offsetTop - 100, behavior: 'smooth' });
+  }
+};
+
+// ============================================================
+// REVIEW QUIZ (BÀI 13)
+// ============================================================
+const reviewData = [
+  { q: 'Độ to của âm phụ thuộc vào yếu tố nào?', opts: ['Tần số dao động', 'Biên độ dao động', 'Thời gian dao động', 'Màu sắc nguồn âm'], ans: 1, exp: 'Độ to của âm phụ thuộc vào biên độ dao động. Biên độ càng lớn → âm càng to.' },
+  { q: 'Độ cao của âm phụ thuộc vào yếu tố nào?', opts: ['Biên độ dao động', 'Tần số dao động', 'Nhiệt độ môi trường', 'Kích thước nguồn âm'], ans: 1, exp: 'Độ cao phụ thuộc vào tần số. Tần số càng lớn → âm càng cao (bổng).' },
+  { q: 'Đơn vị đo tần số là gì?', opts: ['Decibel (dB)', 'Hertz (Hz)', 'Mét (m)', 'Ampe (A)'], ans: 1, exp: 'Tần số đo bằng Hertz (Hz) — số dao động trong 1 giây.' },
+  { q: 'Tai người bình thường nghe được âm có tần số trong khoảng:', opts: ['0 – 20 Hz', '20 – 20 000 Hz', '20 000 – 100 000 Hz', '0 – 100 Hz'], ans: 1, exp: 'Tai người nghe được âm thanh có tần số từ 20 Hz đến 20 000 Hz.' },
+  { q: 'Đơn vị đo độ to của âm là:', opts: ['Hertz (Hz)', 'Decibel (dB)', 'Jun (J)', 'Oát (W)'], ans: 1, exp: 'Độ to của âm đo bằng decibel (dB). Ngưỡng nghe ~0dB, ngưỡng đau ~120dB.' }
+];
+
+function renderReview() {
+  const list = document.getElementById('review-quiz');
+  if (!list) return;
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  reviewData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.id = 'rv-' + idx;
+    card.innerHTML = `
+      <div class="quiz-q-head"><div class="quiz-q-num" style="background:linear-gradient(135deg,var(--lavender),var(--lavender-dark));">${idx + 1}</div></div>
+      <div class="quiz-q-text">${item.q}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((opt, i) => `<div class="quiz-opt" onclick="answerReview(${idx}, ${i})"><span class="quiz-letter">${letters[i]}</span><span>${opt}</span></div>`).join('')}
+      </div>
+      <div class="quiz-explain" id="rv-exp-${idx}"><b>💡 Giải thích:</b> ${item.exp}</div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+const reviewAnswered = new Set();
+function answerReview(qIdx, optIdx) {
+  if (reviewAnswered.has(qIdx)) return;
+  reviewAnswered.add(qIdx);
+  const card = document.getElementById('rv-' + qIdx);
+  const opts = card.querySelectorAll('.quiz-opt');
+  const item = reviewData[qIdx];
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[item.ans].classList.add('correct');
+  if (optIdx !== item.ans) { opts[optIdx].classList.add('wrong'); card.classList.add('wrong'); }
+  else { card.classList.add('correct'); }
+  document.getElementById('rv-exp-' + qIdx).classList.add('show');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+  echoSim.init();
+  batSim.init();
+  sonarSim.init();
+  renderMaterials();
+  renderReview();
+  quiz.render();
+});
+
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    if (w < 2*r) r = w/2;
+    if (h < 2*r) r = h/2;
+    this.beginPath();
+    this.moveTo(x + r, y);
+    this.arcTo(x + w, y, x + w, y + h, r);
+    this.arcTo(x + w, y + h, x, y + h, r);
+    this.arcTo(x, y + h, x, y, r);
+    this.arcTo(x, y, x + w, y, r);
+    this.closePath();
+    return this;
+  };
+}
+</script>
+
+</body>
+</html>
